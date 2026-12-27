@@ -20,3 +20,12 @@ class ProductManager:
         """Afișează valoarea totală a inventarului."""
         total = sum(product.price * product.quantity for product in self.products)
         print(f"Valoarea totală a inventarului: {total:.2f} RON")
+
+    def remove_product(self, name):
+        """Elimină produsul cu numele dat."""
+        for product in self.products:
+            if product.name.lower() == name.lower():
+                self.products.remove(product)
+                print(f"Produs eliminat: {product.name}")
+                return
+        print(f"Produsul {name} nu există.")
