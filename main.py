@@ -1,0 +1,21 @@
+"""Programul principal al magazinului online."""
+
+from product import Product
+from product_manager import ProductManager
+
+
+def main():
+    manager = ProductManager()
+    manager.add_product(Product("Laptop", 3499.99, 5))
+    manager.add_product(Product("Mouse", 89.50, 40))
+    manager.add_product(Product("Tastatură", 159.00, 15))
+    manager.add_product(Product("Monitor", 999.00, 8))
+    manager.add_product(Product("Cameră web", 219.90, 10))
+
+    print("Produse disponibile:")
+    manager.display_products()
+    manager.display_total_value()
+
+
+if __name__ == "__main__":
+    main()
