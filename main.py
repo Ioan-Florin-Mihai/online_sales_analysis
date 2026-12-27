@@ -12,6 +12,8 @@ def main():
     manager.add_product(Product("Monitor", 999.00, 8))
     manager.add_product(Product("Cameră web", 219.90, 10))
 
+    manager.remove_product("Cameră web")
+
     print("Produse disponibile:")
     manager.display_products()
     manager.display_total_value()
