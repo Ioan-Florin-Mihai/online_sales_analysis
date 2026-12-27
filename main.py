@@ -1,5 +1,8 @@
 """Programul principal al magazinului online."""
 
+import random
+
+from cart import Cart
 from product import Product
 from product_manager import ProductManager
 
@@ -17,6 +20,13 @@ def main():
     print("Produse disponibile:")
     manager.display_products()
     manager.display_total_value()
+
+    cart = Cart()
+    for product in random.sample(manager.products, 3):
+        cart.add_product(product)
+
+    cart.display_cart()
+    print(f"Total de plată: {cart.calculate_total():.2f} RON")
 
 
 if __name__ == "__main__":
